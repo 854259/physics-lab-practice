@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#006b5c">
+<title>物理实验（下）｜全 12 实验全题型考前练习</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="wrap row">
+  <strong class="brand">
+   <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round">
+    <path d="M8 3h8M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3"/>
+    <path d="M7 15q3-2 5 0t5 0" stroke="#75f4d7"/>
+   </svg>
+   <span>物理实验（下）</span>
+  </strong>
+  <small id="saved">加载中…</small>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="overview" id="overview" aria-label="题库总览"></section>
+ <nav id="modes" aria-label="训练模式"></nav>
+
+ <section class="filters" aria-label="实验与题型筛选">
+  <div class="filter-head">
+   <span class="filter-label">实验专题（共 12 项）</span>
+   <button class="flat" id="toggleTopics" aria-expanded="true">收起列表</button>
+  </div>
+  <div id="topics" class="chips"></div>
+  <div class="filter-head kind-head">
+   <span class="filter-label">题型筛选</span>
+  </div>
+  <div id="kinds" class="chips"></div>
+ </section>
+
+ <div class="row menu">
+  <select id="picker" aria-label="选择轮次"></select>
+  <button id="retry">错题重练</button>
+  <button id="reset">重做本轮</button>
+ </div>
+
+ <div class="row heading">
+  <h1 id="topic"></h1>
+  <span id="round"></span>
+ </div>
+ <p class="note" id="hint"></p>
+ <section id="score" class="row" aria-live="polite"></section>
+ <div id="questions"></div>
+</main>
+
+<footer>
+ <div class="wrap row">
+  <div id="status" aria-live="polite"></div>
+  <nav id="dots" aria-label="本轮题号"></nav>
+  <button class="primary" id="action">交卷看解析</button>
+ </div>
+</footer>
+
+<dialog id="viewer" aria-label="查看大图">
+ <div class="bar">
+  <button id="smaller" aria-label="缩小">−</button>
+  <button id="fit">适应窗口</button>
+  <button id="bigger" aria-label="放大">＋</button>
+  <button id="closeImage" autofocus>关闭</button>
+ </div>
+ <div id="viewport"><img id="large" alt="大图"></div>
+</dialog>
+
+<dialog id="result" aria-label="本轮结果">
+ <div class="row"><strong>请复制本轮结果</strong><button id="closeResult">关闭</button></div>
+ <textarea id="summary" aria-label="本轮结果文本" readonly rows="10"></textarea>
+</dialog>
+
+<script src="app.js" defer></script>
+</body>
+</html>
