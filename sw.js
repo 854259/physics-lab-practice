@@ -1,4 +1,4 @@
-const CACHE = 'physics-lab-v2';
+const CACHE = 'physics-lab-v3';
 const CORE = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest', './data/manifest.json'];
 
 self.addEventListener('install', e => {

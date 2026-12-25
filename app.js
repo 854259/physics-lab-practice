@@ -524,15 +524,23 @@ function startReview() {
 async function openMode(n) {
   modeIdx = n;
   const meta = manifest.modes[n];
-  $('saved').textContent = '加载题库…';
   if (!modeCache[meta.id]) {
-    const res = await fetch(meta.file);
-    if (!res.ok) throw new Error('无法加载题库：' + meta.file);
-    modeCache[meta.id] = await res.json();
+    $('saved').textContent = '加载题库…';
+    if (window.__INLINE__?.modes?.[meta.id]) {
+      modeCache[meta.id] = window.__INLINE__.modes[meta.id];
+    } else {
+      const res = await fetch(meta.file);
+      if (!res.ok) throw new Error('无法加载题库：' + meta.file);
+      modeCache[meta.id] = await res.json();
+    }
   }
   mode = Object.assign({}, meta, modeCache[meta.id]);
   bank = mode.bank;
   state = loadState(mode);
+  if ($('saved').textContent === '加载题库…') {
+    $('saved').className = '';
+    $('saved').textContent = '离线就绪';
+  }
   // Ensure selected kind exists in current topic
   if (state.kind !== 'ALL') {
     const has = bank.some(q => (state.topic === 'ALL' || q.topic === state.topic) && kindGroup(q) === state.kind);
@@ -765,9 +773,13 @@ $('viewer').onclose = () => $('large').removeAttribute('src');
 
 async function boot() {
   try {
-    const res = await fetch('data/manifest.json');
-    if (!res.ok) throw new Error('manifest load failed');
-    manifest = await res.json();
+    if (window.__INLINE__?.manifest) {
+      manifest = window.__INLINE__.manifest;
+    } else {
+      const res = await fetch('data/manifest.json');
+      if (!res.ok) throw new Error('manifest load failed');
+      manifest = await res.json();
+    }
     let startIdx = 0;
     try {
       const saved = Number(localStorage.getItem(MODE_KEY));
